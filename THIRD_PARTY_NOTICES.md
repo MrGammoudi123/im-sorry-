@@ -28,3 +28,12 @@ All tools and assets are free / open source. No paid APIs, stock media, generati
 | FFmpeg binary shipped by imageio-ffmpeg (includes libx264) | 9.0.2 | GPL; used as an external encoder, not redistributed here |
 | fontTools / skia-pathops / brotli | 4.69 / 0.9 / 1.2 | MIT / BSD-3-Clause / MIT (font preparation only) |
 | Playwright + Chromium | preview smoke test only | Apache-2.0 / BSD |
+
+## Recorded keyboard sound effects (CC0-1.0)
+
+The fullscreen SFX edition uses the recorded **Tactile** pack bundled by
+[Clatterbox](https://github.com/zordhalo/clatterbox/tree/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile).
+Typing recordings: StavSounds. Deletion key recording: yottasounds.
+Enter recording: alpinemesh. These are CC0 Freesound recordings. The exact
+source pages and license are documented in `assets/sfx/CREDITS.md`.
+Only trimming, gain, panning and mixing of existing recordings were applied.

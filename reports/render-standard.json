@@ -1,0 +1,13 @@
+{
+  "profile": "standard",
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "frames": 900,
+  "framesRenderedThisRun": 900,
+  "renderSeconds": 183.9,
+  "totalSeconds": 216.0,
+  "workers": 6,
+  "peakChildRSS_MB": 425,
+  "bytes": 6611785
+}

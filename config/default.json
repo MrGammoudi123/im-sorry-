@@ -2,7 +2,7 @@
   "title": "UNSENT",
   "subtitle": "A message that waited until midnight.",
   "signature": "MrGammoudi",
-  "recipient": { "name": "Nour", "offline": "offline", "online": "online", "typing": "typing…" },
+  "recipient": { "name": "Recive", "offline": "offline", "online": "online", "typing": "typing…" },
   "cleanLanguage": false,
   "messages": [
     { "text": "I miss you.", "emotion": "longing", "flower": 0, "start": 3.6, "typed": 5.0, "del": 5.35, "end": 5.8, "pauseBefore": "you" },

@@ -3,7 +3,7 @@
 
 30 s · 1080×1920 · 30 fps · H.264 yuv420p · silent by design
 
-The included browser review copy is 540×960 at 30 fps, with no audio. The supplied ZIP did not include the full 1080×1920 master; regenerate it using the cinematic render command below.
+The included browser review copy is 540×960 at 30 fps. The public page autoplays real-time WebGL 3D in an edge-to-edge, control-free view, synchronized to recorded SFX. Devices without compatible WebGL use the rendered film. When browser policy blocks sound, tap once to restart with audio. The original editor controls remain available at `?studio`. The supplied ZIP did not include the full 1080×1920 master; regenerate it using the cinematic render command below.
 
 ## The film
 | Time | Beat |
@@ -69,7 +69,7 @@ Rendering is **resumable**: finished 2-second chunks live in `cache/<profile>-<i
 python3 src/audio/soundtrack.py my_licensed_track.wav --offset 0.4 \
   --mux exports/UNSENT_MrGammoudi_1080x1920_30fps.mp4 exports/UNSENT_with_audio.mp4
 ```
-This writes onsets, energy, an estimated BPM (only when clearly periodic) and the nearest onset to key cues into `exports/audio_analysis.json`, then muxes without re-encoding the picture. Move cues with `audio.markers` and re-render. The optional procedural sound-effects layer was not built.
+This writes onsets, energy, an estimated BPM (only when clearly periodic) and the nearest onset to key cues into `exports/audio_analysis.json`, then muxes without re-encoding the picture. Move cues with `audio.markers` and re-render. The recorded keyboard SFX edition is built using `python3 scripts/mix_keyboard.py` and the source samples in `assets/sfx/`; it uses the existing frame-accurate cue sheet and does not synthesize sounds.
 
 ## Layout
 `src/{typography,physics,flowers,choreography,camera,lighting,audio,rendering,qa,preview,core}` · `config/` · `assets/fonts/` · `scenes/` · `scripts/` · `tests/` · `renders/` (drafts, stills) · `exports/` (deliverables) · `reports/`
