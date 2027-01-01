@@ -76,12 +76,14 @@ function PublicLive() {
     const surface = canvas.current;
     surface?.addEventListener("webglcontextlost", fail);
     window.addEventListener("resize", onSize);
+    document.addEventListener("fullscreenchange", onSize);
     void boot();
     return () => {
       dead = true;
       cancelAnimationFrame(raf);
       surface?.removeEventListener("webglcontextlost", fail);
       window.removeEventListener("resize", onSize);
+      document.removeEventListener("fullscreenchange", onSize);
       audio.current?.pause();
       p.engine?.dispose();
       p.engine = null;
@@ -109,14 +111,23 @@ function PublicLive() {
     } else if (!player.current.audible || player.current.ended) start(true);
   };
 
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    else void document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+
   return (
     <main
       className="fixed inset-0 flex items-center justify-center bg-black overflow-hidden"
       aria-label="UNSENT live 3D cinematic. Tap to enable sound or replay."
       data-mode={fallback ? "film-fallback" : "live-3d"}
       onPointerDown={activate}
+      onDoubleClick={toggleFullscreen}
       onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
+        if (event.key.toLowerCase() === "f") {
+          event.preventDefault();
+          toggleFullscreen();
+        } else if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           activate();
         }
@@ -124,7 +135,7 @@ function PublicLive() {
       tabIndex={0}
       style={{ outline: "none", touchAction: "manipulation" }}
     >
-      <div ref={stage} className="relative overflow-hidden" style={{width: "min(100vw, 56.25dvh)", height: "min(100dvh, 177.7778vw)", aspectRatio: "9 / 16"}}>
+      <div ref={stage} className="relative w-full h-full overflow-hidden">
         {fallback ? (
           <video ref={video} src={FILM} poster="film/poster.jpg" playsInline preload="auto" disablePictureInPicture disableRemotePlayback className="absolute inset-0 block w-full h-full object-contain" aria-label="UNSENT film fallback" />
         ) : (

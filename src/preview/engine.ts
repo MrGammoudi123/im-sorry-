@@ -112,7 +112,8 @@ export class Engine {
   setLevel(level: Level, width: number, height: number) {
     this.level = level;
     const l = levels.levels[level];
-    const dpr = Math.min(window.devicePixelRatio || 1, l.dpr);
+    // Full-window landscape rendering is bounded to roughly 1.6M pixels.
+    const dpr = Math.min(window.devicePixelRatio || 1, l.dpr, Math.sqrt(1600000 / Math.max(1, width * height)));
     this.film.stride = l.stride;
     this.bloom.enabled = l.bloom;
     this.renderer.setPixelRatio(dpr); this.renderer.setSize(width, height, false);
@@ -180,7 +181,9 @@ export class Engine {
     this.uniforms.uGlow.value.fromArray(f.glow); this.uniforms.uGlowI.value = f.glowI;
     this.uniforms.uKey.value = f.light.key; this.uniforms.uRim.value = f.light.rim; this.uniforms.uFlash.value = f.light.flash;
     this.gradePass.uniforms.uExposure.value = f.light.exposure;
-    this.camera.position.fromArray(f.cam.pos); this.camera.fov = f.cam.fov; this.camera.lookAt(...f.cam.target); this.camera.updateProjectionMatrix();
+    this.camera.position.fromArray(f.cam.pos); // Maintain the original authored portrait framing on very narrow phones;
+    // landscape screens render the extended scene instead of side borders.
+    this.camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(f.cam.fov) / 2) * Math.max(1, (9 / 16) / this.camera.aspect))); this.camera.lookAt(...f.cam.target); this.camera.updateProjectionMatrix();
     this.composer.render();
     this.stats.instances = f.inst.length; this.stats.triangles = tris;
   }
