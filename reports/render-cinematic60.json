@@ -1,0 +1,13 @@
+{
+  "profile": "cinematic60",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "frames": 1800,
+  "framesRenderedThisRun": 1800,
+  "renderSeconds": 1494.2,
+  "totalSeconds": 1581.8,
+  "workers": 2,
+  "peakChildRSS_MB": 587,
+  "bytes": 32602035
+}

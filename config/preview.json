@@ -1,0 +1,1 @@
+{ "previewQuality": "auto", "levels": { "low": { "dpr": 0.75, "stride": 3, "bloom": false, "reflection": false }, "medium": { "dpr": 1, "stride": 2, "bloom": true, "reflection": false }, "high": { "dpr": 2, "stride": 1, "bloom": true, "reflection": true } } }

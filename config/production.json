@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "fast": { "width": 360, "height": 640, "fps": 30, "crf": 23, "out": "renders/UNSENT_draft_360p.mp4" },
+    "standard": { "width": 540, "height": 960, "fps": 30, "crf": 22, "out": "exports/UNSENT_MrGammoudi_preview.mp4" },
+    "cinematic": { "width": 1080, "height": 1920, "fps": 30, "crf": 18, "out": "exports/UNSENT_MrGammoudi_1080x1920_30fps.mp4" },
+    "cinematic60": { "width": 1080, "height": 1920, "fps": 60, "crf": 19, "out": "exports/UNSENT_MrGammoudi_60fps.mp4" }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "video": "exports/UNSENT_MrGammoudi_60fps.mp4",
+  "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920, 8688 kb/s, 60 fps, 60 tbr, 15360 tbn (default)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60.0,
+  "duration": 30.0,
+  "framesDecoded": 1800,
+  "checks": {
+    "codec_h264": true,
+    "pixfmt_yuv420p": true,
+    "bt709_tagged": true,
+    "resolution": true,
+    "fps": true,
+    "frame_count": true,
+    "duration_24_30s": true,
+    "no_audio_stream": true,
+    "black_frames_only_in_opening": true,
+    "no_unexpected_duplicates": true
+  },
+  "blackFrames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "duplicateFrames": [],
+  "diffSpikes": [],
+  "luminance": {
+    "mean_min": 4.073,
+    "mean_max": 53.878,
+    "max_clipped_pct": 0.002
+  },
+  "diff": {
+    "median": 1.9443,
+    "max": 14.0441,
+    "max_at": 23.833333333333332
+  },
+  "coverage": "automated analysis: 1800/1800 frames; direct visual inspection: sampled frames only"
+}

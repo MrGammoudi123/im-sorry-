@@ -1,0 +1,13 @@
+{
+  "profile": "cinematic",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 900,
+  "framesRenderedThisRun": 900,
+  "renderSeconds": 787.2,
+  "totalSeconds": 846.9,
+  "workers": 2,
+  "peakChildRSS_MB": 589,
+  "bytes": 32100075
+}
